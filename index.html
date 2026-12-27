@@ -2771,5 +2771,115 @@ if(fine){const CARD='.tile,.plan,#list label',BTN='button,.btn';let card,btn;con
  addEventListener('pointerleave',reset)}
 })();
 </script>
+<style>
+#ms2-line{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#6d5dfc,#37e0c4);transform-origin:left;transform:scaleX(0);z-index:99990;pointer-events:none}
+#ms2-spot{position:fixed;left:0;top:0;width:400px;height:400px;margin:-200px;border-radius:50%;background:radial-gradient(#6d5dfc24,transparent 65%);pointer-events:none;z-index:99980}
+#ms2-flash{position:fixed;inset:0;box-shadow:inset 0 0 90px #ff4d63;opacity:0;pointer-events:none;z-index:99985}
+.ms2-clip{position:fixed;overflow:hidden;pointer-events:none;z-index:99995}
+.ms2-clip i{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff6}
+@property --ms2a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ms2-border{position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--ms2a),transparent 65%,#37e0c4,#7c7cff,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ms2-a 4s linear infinite}
+@keyframes ms2-a{to{--ms2a:360deg}}
+.ms2-shine{background:linear-gradient(100deg,#eef1ff 35%,#37e0c4 45%,#7c7cff 55%,#eef1ff 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ms2-s 6s linear infinite}
+@keyframes ms2-s{to{background-position:-250% 0}}
+.ms2-card{background:#111628;color:#eef1ff;border:1px solid #2c3558;border-radius:14px;box-shadow:0 18px 45px -18px #000;font:13px/1.5 system-ui,sans-serif}
+#ms2-hud{position:fixed;left:12px;bottom:12px;z-index:99970;padding:12px 14px;display:none;align-items:center;gap:14px;max-width:calc(100vw - 24px)}
+#ms2-hud b{display:block;font-size:20px}
+#ms2-hud button{all:unset;cursor:pointer;padding:4px 8px}
+.ms2-radar{width:40px;height:40px;border-radius:50%;border:1px solid #37e0c4;background:conic-gradient(#37e0c499,transparent 30%)}
+.ms2-busy .ms2-radar{animation:ms2-r 1.2s linear infinite}
+@keyframes ms2-r{to{transform:rotate(360deg)}}
+.ms2-skel{width:90px}.ms2-skel i{display:block;height:8px;margin:5px 0;border-radius:6px;background:linear-gradient(100deg,#1b2140 30%,#3a4478 50%,#1b2140 70%) 0/200% 100%;animation:ms2-k 1s linear infinite}
+@keyframes ms2-k{to{background-position:-200% 0}}
+.ms2-hero{margin:24px auto;max-width:420px;padding:18px;text-align:left}
+.ms2-hero div{font:12px ui-monospace,monospace;border:1px solid #2c3558;border-radius:8px;padding:8px 10px;margin:8px 0}
+.ms2-hero strong{display:inline-block;color:#ff6b7d;border:2px solid #ff6b7d;border-radius:99px;padding:3px 12px}
+.ms2-bars{margin:14px 0;padding:14px}
+.ms2-bars div div{height:9px;border-radius:9px;margin:3px 0 10px;background:linear-gradient(90deg,#ffc15e,#ff4d63)}
+@media(prefers-reduced-motion:reduce){.ms2-border,.ms2-shine,.ms2-busy .ms2-radar,.ms2-skel i{animation:none!important}}
+@media print{#ms2-line,#ms2-spot,#ms2-flash,#ms2-hud,.ms2-clip{display:none!important}}
+</style>
+<script>
+(()=>{
+if(window.__ms2)return;window.__ms2=1;
+const run=f=>{try{f()}catch(e){console.warn('Animation skipped:',e)}};
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const anim=(e,k,o)=>{if(!still&&e&&e.animate)e.animate(k,o)};
+const make=(tag,props={},html='',parent=document.body)=>{const e=Object.assign(document.createElement(tag),props);e.innerHTML=html;parent.appendChild(e);return e};
+const consoleEl=()=>$('#console, #log, [class*="console"]');
+let ranAt=0,flashAt=0;
+run(()=>{const n=$('nav');if(!n)return;const s=getComputedStyle(n);
+ if(s.position==='static'||s.position==='relative'){n.style.position='sticky';n.style.top='0';n.style.zIndex='1000'}
+ n.style.backdropFilter=n.style.webkitBackdropFilter='blur(14px)';
+ if(s.backgroundColor==='rgba(0, 0, 0, 0)')n.style.backgroundColor='rgba(8,11,22,.75)';});
+run(()=>{const l=make('div',{id:'ms2-line'});
+ addEventListener('scroll',()=>{const d=document.scrollingElement;l.style.transform=`scaleX(${d.scrollTop/Math.max(1,d.scrollHeight-innerHeight)})`},{passive:true});});
+run(()=>{if(still||!matchMedia('(pointer: fine)').matches)return;
+ const s=make('div',{id:'ms2-spot'});
+ addEventListener('pointermove',e=>s.style.translate=`${e.clientX}px ${e.clientY}px`,{passive:true});});
+run(()=>{if(still)return;
+ addEventListener('pointerdown',e=>{
+  const b=e.target.closest&&e.target.closest('button,.btn');if(!b||b.disabled)return;
+  const r=b.getBoundingClientRect(),c=make('div',{className:'ms2-clip'}),i=make('i',{},'',c);
+  Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(b).borderRadius});
+  i.style.left=e.clientX-r.left+'px';i.style.top=e.clientY-r.top+'px';
+  anim(i,[{scale:0,opacity:1},{scale:14,opacity:0}],600);setTimeout(()=>c.remove(),620);});});
+run(()=>{const h=$('h1');if(!h||still)return;
+ if(!h.children.length)h.classList.add('ms2-shine');
+ else h.animate([{textShadow:'0 0 0 transparent'},{textShadow:'0 0 28px #7c7cff88'},{textShadow:'0 0 0 transparent'}],{duration:4000,iterations:Infinity});});
+run(()=>{$$('.plan, .pricing-card, [id*="pricing"] [class*="card"]').forEach(c=>{
+  if(c.querySelector('.ms2-border'))return;
+  if(getComputedStyle(c).position==='static')c.style.position='relative';
+  make('span',{className:'ms2-border'},'',c);});});
+run(()=>{const h=$('h1');if(!h)return;
+ const card=make('div',{className:'ms2-card ms2-hero'},'<small>Example failure</small><div>issue_payment $40 → gateway timeout</div><div>issue_payment $40 → paid</div><strong>Customer paid twice</strong>',h.parentElement);
+ const play=()=>{if(document.hidden)return;
+  $$('div',card).forEach((d,i)=>anim(d,[{opacity:0,translate:'-24px 0'},{opacity:1,translate:'0 0'}],{duration:450,delay:300+i*1200,fill:'backwards'}));
+  anim(card.querySelector('strong'),[{opacity:0,scale:2.5,rotate:'-14deg'},{opacity:1,scale:.9,offset:.6},{opacity:1,scale:1,rotate:'0deg'}],{duration:550,delay:2700,fill:'backwards'});};
+ play();setInterval(play,7000);});
+run(()=>{const hud=make('div',{id:'ms2-hud',className:'ms2-card'},'<span class="ms2-radar"></span><span class="ms2-skel"><i></i><i></i><i></i></span><span><b style="color:#3ddc97">0</b>pass</span><span><b style="color:#ff6b7d">0</b>fail</span><button aria-label="Close">✕</button>');
+ const [p,f]=$$('b',hud),skel=hud.querySelector('.ms2-skel');
+ let base=[0,0],timer;
+ const count=()=>{const t=(consoleEl()||{}).textContent||'';return [(t.match(/\bPASS(ED)?\b/g)||[]).length,(t.match(/\bFAIL(ED)?\b/g)||[]).length]};
+ hud.querySelector('button').onclick=()=>hud.style.display='none';
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button');
+  if(!b||hud.contains(b)||!(/^\W*(run|start|launch|retest)/i.test(b.textContent)||/run|retest/i.test(b.id)))return;
+  ranAt=Date.now();base=count();p.textContent=f.textContent=0;hud.style.display='flex';skel.style.display='';},true);
+ new MutationObserver(ms=>{
+  const c=consoleEl();if(!c||!ms.some(m=>c.contains(m.target)))return;
+  const n=count();if(n[0]<base[0]||n[1]<base[1])base=[0,0];
+  p.textContent=n[0]-base[0];f.textContent=n[1]-base[1];
+  skel.style.display='none';hud.classList.add('ms2-busy');
+  clearTimeout(timer);timer=setTimeout(()=>hud.classList.remove('ms2-busy'),1500);
+ }).observe(document.body,{childList:true,subtree:true,characterData:true});});
+run(()=>{const fl=make('div',{id:'ms2-flash'});
+ new MutationObserver(ms=>{
+  if(Date.now()-ranAt>180000||Date.now()-flashAt<2000)return;
+  const hit=ms.some(m=>[...m.addedNodes].some(n=>!(n.parentElement&&n.parentElement.closest('[id^="ms2"],[class*="ms2"]'))&&/\bFAIL(ED)?\b/.test(n.textContent)));
+  if(hit){flashAt=Date.now();anim(fl,[{opacity:0},{opacity:.6},{opacity:0}],700)}
+ }).observe(document.body,{childList:true,subtree:true});});
+run(()=>{const seen=new WeakSet(),made=new WeakMap();let t;
+ const scan=()=>$$('table').forEach(tb=>{
+  const rows=$$('tbody tr, tr',tb).filter(r=>!r.querySelector('th'));
+  rows.forEach((r,i)=>{if(seen.has(r))return;seen.add(r);anim(r,[{opacity:0,translate:'-20px 0'},{opacity:1,translate:'0 0'}],{duration:400,delay:Math.min(i*60,900),fill:'backwards'})});
+  const head=$$('th',tb).map(x=>x.textContent).join(' ');
+  if(!/severity/i.test(head))return;
+  const stats=['critical','high','medium','low'].map(s=>{
+   const set=rows.filter(r=>[...r.cells].some(c=>c.textContent.trim().toLowerCase()===s));
+   return [s,set.filter(r=>/\bfail(ed)?\b(?!\s+0\b)/i.test(r.textContent)).length,set.length];
+  }).filter(x=>x[2]);
+  const key=JSON.stringify(stats);let box=made.get(tb);
+  if(box&&box.isConnected&&box.dataset.key===key)return;
+  if(box)box.remove();if(!stats.length)return;
+  box=document.createElement('div');box.className='ms2-card ms2-bars';box.dataset.key=key;
+  box.innerHTML=stats.map(([s,n,all])=>`<div>${s}: ${n} of ${all} failed<div style="width:${100*n/all}%"></div></div>`).join('');
+  tb.before(box);made.set(tb,box);
+  $$('div div',box).forEach(b=>anim(b,[{width:'0%'},{width:b.style.width}],{duration:1200,easing:'ease-out'}));});
+ new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>run(scan),250)}).observe(document.body,{childList:true,subtree:true});
+ scan();});
+})();
+</script>
 </body>
 </html>
