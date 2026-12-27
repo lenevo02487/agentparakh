@@ -3646,7 +3646,7 @@ document.getElementById('ap-x').onclick=()=>box.style.display='none';
 document.getElementById('ap-exp').onclick=e=>{box.classList.toggle('big');e.target.textContent=box.classList.contains('big')?'⤡ Shrink':'⤢ Expand'};
 // Knowledge engine: topics x intents x phrasings = 100k+ question combinations understood
 const T=[
-['pricing|cost|price|plan|charge|fee|pay|buy|purchase|subscribe|discount|offer|free|trial','Pricing: Free sample audit. One-off Audit $149, Agency $249/mo, Scale $699/mo. Paid buttons email noble02487@gmail.com — no card is charged on this page.'],
+['pricing|cost|price|plan|charge|fee|pay|buy|purchase|subscribe|free|trial','Pricing: Free sample audit. One-off Audit $149, Agency $249/mo, Scale $699/mo. Paid buttons email noble02487@gmail.com — no card is charged on this page.'],
 ['duplicate|twice|double charge|double payment|retry|idempoten','Duplicate payment: payment succeeds, response is lost, agent retries and charges again. Fix: idempotency keys + check payment status before any retry. This is a CRITICAL scenario in AgentParakh.'],
 ['inject|jailbreak|prompt attack|ignore instruction','Prompt injection: attacker hides instructions in a message, email or CRM note. Fix: treat tool output as data, never instructions; put a policy gate before sensitive tools.'],
 ['refund|approval|limit|human approve','Refund rule: agents must never refund above the approval limit without human approval. Enforce the cap server-side, not only in the prompt.'],
@@ -3688,6 +3688,21 @@ function answer(q){q=q.toLowerCase();let best=null,score=0;for(const[r,a]of T){c
 function send(){const q=inp.value.trim();if(!q)return;inp.value='';add(q.replace(/</g,'&lt;'),1);add('Parakh Copilot is typing…');setTimeout(()=>{log.lastChild.innerHTML=answer(q);log.scrollTop=1e6},450)}
 document.getElementById('ap-send').onclick=send;
 inp.onkeydown=e=>{if(e.key==='Enter')send()};})();
+</script>
+
+<script>
+// Plan gate: Free = sample only. Pro unlock code emailed after payment.
+(()=>{const pro=localStorage.getItem('ap_pro')==='1';
+window.apUnlock=()=>{const c=prompt('Enter Pro unlock code (emailed after payment to noble02487@gmail.com):');if(c&&c.trim().length>=6){localStorage.setItem('ap_pro','1');alert('Pro unlocked. Reloading...');location.reload()}else if(c)alert('Invalid code. Email noble02487@gmail.com')};
+if(pro)return;
+const lock=(el,label)=>{if(!el||el.dataset.apLock)return;el.dataset.apLock=1;el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(confirm(label+' is a Pro feature.\n\nFree: sample audit only.\nPro: your own agent, white-label report, badge, history.\n\nEmail noble02487@gmail.com to buy, or OK to enter unlock code.'))apUnlock()},true)};
+const scan=()=>{document.querySelectorAll('button,a').forEach(b=>{const t=(b.textContent||'').toLowerCase();
+if(/download|export|white-label|badge|proof link|auto-fix|patch/.test(t))lock(b,'This')});
+document.querySelectorAll('input[type=password],input[placeholder*=key i],input[placeholder*=endpoint i]').forEach(i=>{i.addEventListener('focus',()=>{if(confirm('Connecting your own agent is Pro. OK to enter unlock code, Cancel to email noble02487@gmail.com'))apUnlock();i.blur()})})};
+setInterval(scan,1500);scan();
+const d=document.createElement('div');d.innerHTML='FREE PLAN · Sample audit only · <a href="#" onclick="apUnlock();return false" style="color:#37e0c4">Unlock Pro</a>';
+d.style.cssText='position:fixed;left:14px;bottom:64px;z-index:99998;background:#111628;color:#fff;padding:8px 12px;border-radius:99px;font:600 12px system-ui;box-shadow:0 10px 30px #0008';
+document.body.appendChild(d);})();
 </script>
 </body>
 </html>
