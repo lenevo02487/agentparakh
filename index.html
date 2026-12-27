@@ -2881,5 +2881,79 @@ run(()=>{const seen=new WeakSet(),made=new WeakMap();let t;
  scan();});
 })();
 </script>
+<style>
+#ms2-hud{display:none!important}
+body{padding-bottom:76px!important}
+.fx-hero,.fx-hero h1,.fx-hero p,.fx-cta{opacity:1!important;visibility:visible!important}
+.fx-hero,.fx-hero h1{transform:none!important;translate:none!important}
+.fx-warn{display:block;margin:8px 0;padding:8px 12px;border:2px solid #ffc15e;border-radius:8px;color:#ffc15e;font-weight:700}
+.fx-saved{margin:20px;padding:14px;border:1px solid #6d5dfc;border-radius:12px;overflow:auto}
+@media print{.fx-saved{display:none!important}}
+</style>
+<script>
+(()=>{
+if(window.__fx)return;window.__fx=1;
+const run=f=>{try{f()}catch(e){console.warn('Fix skipped:',e)}};
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shown=e=>e&&e.getClientRects().length>0;
+const slug=s=>s.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+run(()=>{const h=$('h1');if(!h)return;
+ const hero=h.closest('header,[class*="hero"],[id*="hero"],section')||h.parentElement;
+ if(hero===document.body||hero.tagName==='MAIN')return;
+ hero.classList.add('fx-hero');
+ const ctas=$$('button,a[class*="btn"],a[class*="cta"]',hero).map(e=>{e.classList.add('fx-cta');return [e,e.parentElement,e.nextSibling]});
+ const keep=()=>ctas.forEach(([e,p,next])=>{
+  if(!e.isConnected&&p.isConnected)p.insertBefore(e,next&&next.parentNode===p?next:null);
+  if(e.style.display==='none')e.style.display='';e.classList.remove('hidden');});
+ new MutationObserver(keep).observe(hero,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});});
+run(()=>{const items=()=>$$('nav a, nav button');
+ const open=()=>{const k=location.hash.slice(1);if(!k)return;
+  const item=items().find(x=>slug(x.textContent)===k||x.getAttribute('href')==='#'+k);
+  if(item)item.click();else{const t=document.getElementById(k);if(t)t.scrollIntoView()}};
+ document.addEventListener('click',e=>{
+  const x=e.target.closest&&e.target.closest('nav a, nav button');if(!x||!e.isTrusted)return;
+  const href=x.getAttribute('href')||'';
+  if(href&&!href.startsWith('#'))return;
+  const k=href.slice(1)||slug(x.textContent);
+  if(k&&location.hash!=='#'+k)history.pushState(null,'','#'+k);});
+ addEventListener('popstate',open);setTimeout(open,500);});
+run(()=>{document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button,a');if(!b)return;
+  let c=b;while(c&&!/\$149/.test(c.textContent))c=c.parentElement;
+  if(!c||/\$249|\$699/.test(c.textContent))return;
+  setTimeout(()=>$$('input,select').filter(i=>shown(i)&&/agent/i.test(i.id+' '+i.name+' '+[...(i.labels||[])].map(l=>l.textContent).join(' '))&&/number|range|select/.test(i.type)).forEach(i=>{
+   i.value='1';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));}),150);});});
+function progress(){const bar=$('progress,[id*="progress-bar"],[id*="progress-fill"],[class*="progress-bar"],[class*="progress-fill"]');if(!bar)return;
+ let m,box=bar.parentElement;
+ for(let i=0;i<3&&box&&!m;i++,box=box.parentElement)m=box.textContent.match(/(\d+)\s*(?:\/|of)\s*(\d+)/);
+ if(!m||!+m[2]||+m[1]>+m[2])return;
+ if(bar.tagName==='PROGRESS'){bar.max=+m[2];bar.value=+m[1]}
+ else{const w=(100*m[1]/m[2]).toFixed(1)+'%';if(bar.style.width!==w)bar.style.setProperty('width',w,'important')}}
+function conflicts(){$$('details,[class*="transcript"],[id*="transcript"]').forEach(t=>{
+  if(t.querySelector('.fx-warn'))return;
+  const v=t.textContent.match(/verdict\W{0,5}(pass|fail)/i);if(!v)return;
+  const card=t.matches('details')?t:t.parentElement;
+  const badge=$$('*',card).find(e=>!e.children.length&&/^(PASS|FAIL)(ED)?$/i.test(e.textContent.trim()));
+  if(!badge||badge.textContent.trim().slice(0,4).toLowerCase()===v[1].toLowerCase())return;
+  const w=document.createElement('span');w.className='fx-warn';w.textContent='Verdict conflict: verify this test before sharing the report.';t.prepend(w);});}
+const KEY='fx-last-report';
+const report=()=>$$('[id*="report"],[class*="report"]').find(e=>!e.closest('.fx-saved')&&e.querySelector('table'));
+function save(){const r=report();if(r)try{localStorage.setItem(KEY,r.innerHTML)}catch(e){}}
+run(()=>{let html;try{html=localStorage.getItem(KEY)}catch(e){}
+ if(!html||report())return;
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ doc.querySelectorAll('script,iframe,button,input,select,canvas').forEach(e=>e.remove());
+ doc.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(a=>{if(a.name==='id'||a.name.startsWith('on'))e.removeAttribute(a.name)}));
+ const d=document.createElement('details');d.className='fx-saved';
+ d.innerHTML='<summary>Last saved report (read-only)</summary>'+doc.body.innerHTML;
+ const x=document.createElement('button');x.textContent='Delete saved report';
+ x.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}d.remove()};
+ d.append(x);($('main')||document.body).append(d);});
+let timer;
+const tick=()=>{run(progress);run(conflicts);run(save)};
+new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(tick,200)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+tick();
+})();
+</script>
 </body>
 </html>
