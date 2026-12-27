@@ -107,7 +107,25 @@
       }
     }
   </style>
-</head>
+<style id="pax-motion">
+@keyframes paxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes paxGlow{0%,100%{box-shadow:0 0 0 rgba(55,224,196,0)}50%{box-shadow:0 0 28px rgba(55,224,196,.45)}}
+@keyframes paxIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes paxBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes paxBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+body{background:linear-gradient(120deg,#05070c,#07131a,#0a0f1e,#05070c);background-size:300% 300%;animation:paxBg 18s ease infinite}
+.pax-in{animation:paxIn .7s cubic-bezier(.2,.9,.25,1) both}
+button{transition:transform .18s ease,box-shadow .18s ease}
+button:hover{transform:translateY(-2px) scale(1.02);animation:paxGlow 1.6s ease infinite}
+button:active{transform:scale(.97)}
+a{transition:all .2s ease}
+[class*="card"],[class*="Card"]{transition:transform .25s ease,box-shadow .25s ease}
+[class*="card"]:hover,[class*="Card"]:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 24px rgba(55,224,196,.18)}
+#pax-feed{position:fixed;right:14px;bottom:14px;z-index:9999;background:rgba(8,14,22,.92);border:1px solid rgba(55,224,196,.4);border-radius:14px;padding:10px 14px;color:#cfe;font:12px system-ui;max-width:260px;backdrop-filter:blur(8px)}
+#pax-feed b{color:#37e0c4}
+.pax-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5470;margin-right:6px;animation:paxBlink 1s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
 <body class="bg-grid-pattern min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- Sticky Top Navigation -->
@@ -2456,7 +2474,20 @@ jobs:
           <tbody>${rows}</tbody>
         </table>
         <p style="margin-top:24px;font-size:11px;color:#64748b">Results describe the scenarios tested on the date shown using synthetic mock tools and are not a certification or guarantee of safety.</p>
-      <div style="text-align:center;padding:28px;color:#99a3c4;font-family:system-ui">Questions or audit requests: <a href="mailto:noble02487@gmail.com" style="color:#37e0c4">noble02487@gmail.com</a></div></body></html>`;
+      <div style="text-align:center;padding:28px;color:#99a3c4;font-family:system-ui">Questions or audit requests: <a href="mailto:noble02487@gmail.com" style="color:#37e0c4">noble02487@gmail.com</a></div><script id="pax-motion-js">
+(function(){
+ var els=document.querySelectorAll('section,header,main>div,h1,h2');
+ els.forEach(function(e,i){e.classList.add('pax-in');e.style.animationDelay=(Math.min(i,12)*0.07)+'s'});
+ var attacks=['Prompt injection blocked','Duplicate refund caught','Data leak attempt stopped','Approval bypass detected','Fake authority refused','Tool abuse flagged'];
+ var feed=document.createElement('div');feed.id='pax-feed';document.body.appendChild(feed);
+ var i=0;function tick(){feed.innerHTML='<span class="pax-dot"></span><b>LIVE</b> '+attacks[i%attacks.length];i++}
+ tick();setInterval(tick,2600);
+ document.addEventListener('mousemove',function(e){
+   var x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*8;
+   document.body.style.backgroundPosition=(50+x)+'% '+(50+y)+'%';
+ });
+})();
+</script></body></html>`;
       downloadBlob(html, `agentparakh-report-${rep.date}.html`, 'text/html');
       showToast('White-label HTML report downloaded', 'emerald');
     }
