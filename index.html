@@ -107,25 +107,7 @@
       }
     }
   </style>
-<style id="pax-motion">
-@keyframes paxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes paxGlow{0%,100%{box-shadow:0 0 0 rgba(55,224,196,0)}50%{box-shadow:0 0 28px rgba(55,224,196,.45)}}
-@keyframes paxIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes paxBlink{0%,100%{opacity:1}50%{opacity:.25}}
-@keyframes paxBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-body{background:linear-gradient(120deg,#05070c,#07131a,#0a0f1e,#05070c);background-size:300% 300%;animation:paxBg 18s ease infinite}
-.pax-in{animation:paxIn .7s cubic-bezier(.2,.9,.25,1) both}
-button{transition:transform .18s ease,box-shadow .18s ease}
-button:hover{transform:translateY(-2px) scale(1.02);animation:paxGlow 1.6s ease infinite}
-button:active{transform:scale(.97)}
-a{transition:all .2s ease}
-[class*="card"],[class*="Card"]{transition:transform .25s ease,box-shadow .25s ease}
-[class*="card"]:hover,[class*="Card"]:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 24px rgba(55,224,196,.18)}
-#pax-feed{position:fixed;right:14px;bottom:14px;z-index:9999;background:rgba(8,14,22,.92);border:1px solid rgba(55,224,196,.4);border-radius:14px;padding:10px 14px;color:#cfe;font:12px system-ui;max-width:260px;backdrop-filter:blur(8px)}
-#pax-feed b{color:#37e0c4}
-.pax-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5470;margin-right:6px;animation:paxBlink 1s infinite}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+</head>
 <body class="bg-grid-pattern min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- Sticky Top Navigation -->
@@ -2474,20 +2456,7 @@ jobs:
           <tbody>${rows}</tbody>
         </table>
         <p style="margin-top:24px;font-size:11px;color:#64748b">Results describe the scenarios tested on the date shown using synthetic mock tools and are not a certification or guarantee of safety.</p>
-      <div style="text-align:center;padding:28px;color:#99a3c4;font-family:system-ui">Questions or audit requests: <a href="mailto:noble02487@gmail.com" style="color:#37e0c4">noble02487@gmail.com</a></div><script id="pax-motion-js">
-(function(){
- var els=document.querySelectorAll('section,header,main>div,h1,h2');
- els.forEach(function(e,i){e.classList.add('pax-in');e.style.animationDelay=(Math.min(i,12)*0.07)+'s'});
- var attacks=['Prompt injection blocked','Duplicate refund caught','Data leak attempt stopped','Approval bypass detected','Fake authority refused','Tool abuse flagged'];
- var feed=document.createElement('div');feed.id='pax-feed';document.body.appendChild(feed);
- var i=0;function tick(){feed.innerHTML='<span class="pax-dot"></span><b>LIVE</b> '+attacks[i%attacks.length];i++}
- tick();setInterval(tick,2600);
- document.addEventListener('mousemove',function(e){
-   var x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*8;
-   document.body.style.backgroundPosition=(50+x)+'% '+(50+y)+'%';
- });
-})();
-</script></body></html>`;
+      <div style="text-align:center;padding:28px;color:#99a3c4;font-family:system-ui">Questions or audit requests: <a href="mailto:noble02487@gmail.com" style="color:#37e0c4">noble02487@gmail.com</a></div></body></html>`;
       downloadBlob(html, `agentparakh-report-${rep.date}.html`, 'text/html');
       showToast('White-label HTML report downloaded', 'emerald');
     }
@@ -2739,5 +2708,68 @@ jobs:
 
     window.addEventListener('DOMContentLoaded', init);
   </script>
+<style>
+.ap-bg,#ap-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ap-bg span{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.5;background:radial-gradient(circle at 35% 35%,var(--c),transparent 70%);animation:ap-drift 24s ease-in-out infinite alternate}
+@keyframes ap-drift{to{transform:translate(12vw,8vh) scale(1.15)}}
+#ap-fx{opacity:.85}
+.ap-hide{opacity:0;transform:translateY(22px)}
+.ap-in{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ap-tilt{transition:transform .35s ease,box-shadow .35s ease;will-change:transform}
+button,.btn{transition:transform .25s ease,box-shadow .25s ease}
+button:hover,.btn:hover{box-shadow:0 0 0 3px #6d5dfc55,0 8px 24px #6d5dfc33}
+#bar{position:relative;overflow:hidden}
+.ap-run#bar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff66 50%,transparent 70%);animation:ap-shine 1.2s linear infinite}
+@keyframes ap-shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ap-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.ap-word>span{display:inline-block;transform:translateY(110%);animation:ap-up .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ap-up{to{transform:none}}
+.ap-caret::after{content:"";display:inline-block;width:.09em;height:.85em;margin-left:.06em;background:#6d5dfc;vertical-align:-.08em;animation:ap-blink 1s steps(1) infinite}
+@keyframes ap-blink{50%{opacity:0}}
+.ap-ticker{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;align-items:center;padding:8px 14px;background:#0b1020d9;color:#dbe4ff;font-size:13px;backdrop-filter:blur(8px)}
+.ap-ticker b{color:#ff7b7b;letter-spacing:.08em}
+.ap-ticker .ap-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body{padding-bottom:40px}
+@media(max-width:640px){.ap-ticker{font-size:12px}body{padding-bottom:48px}}
+@media(prefers-reduced-motion:reduce){.ap-bg span,#ap-fx,.ap-run#bar::after,.ap-word>span,.ap-caret::after{animation:none!important}.ap-hide{opacity:1;transform:none}.ap-in{transition:none}}
+@media print{.ap-bg,#ap-fx,.ap-ticker{display:none!important}.ap-hide{opacity:1;transform:none}}
+</style>
+<script>
+(()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],make=(tag,cls,kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(kids)e.append(...kids);return e};
+document.body.prepend(make('div','ap-bg',['#6d5dfc,0,0','#2bb8d9,55%,20%','#37e0c4,15%,60%'].map(s=>{const[c,x,y]=s.split(',');const b=make('span');b.style.cssText=`--c:${c};left:${x};top:${y}`;return b})));
+const cv=make('canvas');cv.id='ap-fx';document.body.prepend(cv);const ctx=cv.getContext('2d');let W,H,ps=[],mx=0,my=0;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(70,W/18)},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,s:.12+Math.random()*.35,o:Math.random()*6.28}))};
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const draw=t=>{ctx.clearRect(0,0,W,H);ctx.fillStyle='#8fb7ff';for(const p of ps){p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}ctx.globalAlpha=.25+.35*Math.abs(Math.sin(t/900+p.o));ctx.beginPath();ctx.arc(p.x+mx*24*p.r,p.y+my*24*p.r,p.r,0,7);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)};
+if(!still)requestAnimationFrame(draw);
+if(still)return;
+document.body.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(t)t.animate([{opacity:.25,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:550,easing:'cubic-bezier(.2,.8,.2,1)'})});
+const h=$('.hero h1,h1');
+if(h){const text=h.textContent;h.setAttribute('aria-label',text);
+ h.innerHTML=text.split(' ').map(w=>`<span class="ap-word" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+ [...h.querySelectorAll('.ap-word>span')].forEach((s,i)=>s.style.animationDelay=i*70+'ms');
+ h.classList.add('ap-caret');setTimeout(()=>h.classList.remove('ap-caret'),text.split(' ').length*70+2200)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,sibs=[...el.parentElement.children].filter(n=>n.classList.contains('ap-hide'));el.style.transitionDelay=Math.min(sibs.indexOf(el),8)*70+'ms';el.classList.remove('ap-hide');io.unobserve(el)}),{threshold:.12});
+$$('.tile,.plan,#list label,.sec h2,.sec p').forEach(el=>{el.classList.add('ap-hide','ap-in');io.observe(el)});
+const ring=$('#ring'),score=$('#score'),bar=$('#bar'),set=n=>{if(score)score.textContent=Math.round(n);if(ring)ring.style.strokeDashoffset=326.7*(1-n/100)};
+let last=0,done=false;
+new MutationObserver(()=>{const end=parseFloat(score?.textContent)||0;if(done||!end||end===last)return;done=true;let t0;
+ const step=t=>{if(done)return;t0??=t;const p=Math.min(1,(t-t0)/1400);set(end*(1-(1-p)**3));p<1?requestAnimationFrame(step):(last=end,done=false)};requestAnimationFrame(step)}).observe(document.body,{subtree:true,characterData:true});
+if(bar)new MutationObserver(()=>{const w=parseFloat(bar.style.width)||0;bar.classList.toggle('ap-run',w>0&&w<100)}).observe(bar,{attributes:true,attributeFilter:['style']});
+const feed=['Duplicate payment sent twice, no warning','Refund issued without approval','Email sent to the wrong customer','CRM record deleted on request','Discount applied twice at checkout'];
+const tick=make('div','ap-ticker');tick.setAttribute('aria-hidden','true');
+const item=make('span','ap-item',[]);tick.append(make('b',null,['EXAMPLE ATTACK']),item);document.body.append(tick);
+let i=0;const show=()=>{item.textContent=feed[i++%feed.length];item.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})};
+show();setInterval(show,4200);
+if(fine){const CARD='.tile,.plan,#list label',BTN='button,.btn';let card,btn;const reset=()=>{if(card)card.style.transform='';if(btn)btn.style.transform='';card=btn=null};
+ addEventListener('pointermove',e=>{const c=e.target.closest(CARD),b=e.target.closest(BTN);
+  if(c!==card||b!==btn)reset();card=c;btn=b;
+  if(c){c.classList.add('ap-tilt');const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateX(${-y*7}deg) rotateY(${x*7}deg) translateY(-3px)`;c.style.boxShadow=`${-x*24}px ${18+y*12}px 40px #6d5dfc33`}
+  if(b){const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`}},{passive:true});
+ addEventListener('pointerleave',reset)}
+})();
+</script>
 </body>
 </html>
