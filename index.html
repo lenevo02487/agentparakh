@@ -2982,5 +2982,24 @@ canvas{animation:apFloat2 5s ease-in-out infinite,apGlow 4s ease-in-out infinite
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.style.animation='none';void x.target.offsetWidth;x.target.style.animation=''}}),{threshold:.2});
 document.querySelectorAll('.heat-tile,canvas').forEach(e=>io.observe(e));})();
 </script>
-<style>h1{text-align:center!important;margin-inline:auto!important}</style><style>h1{display:block!important;width:fit-content!important;max-width:100%!important;text-align:left!important;margin-inline:auto!important}</style></body>
+<style>h1{text-align:center!important;margin-inline:auto!important}</style><style>h1{display:block!important;width:fit-content!important;max-width:100%!important;text-align:left!important;margin-inline:auto!important}</style><style>#ap-cop{position:fixed;right:14px;bottom:64px;z-index:99999;font-family:system-ui}#ap-cop button{background:linear-gradient(135deg,#6d5dfc,#37e0c4);color:#fff;border:0;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px #0008;animation:apPulse 2.5s infinite}#ap-box{display:none;width:min(340px,90vw);background:#111628;color:#eef1ff;border:1px solid #2c3558;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 20px 50px #000a}#ap-log{max-height:260px;overflow:auto;font-size:13px;line-height:1.5}#ap-log p{margin:8px 0;background:#ffffff10;padding:8px 10px;border-radius:10px}#ap-in{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #2c3558;background:#0b1020;color:#fff}</style>
+<div id="ap-cop"><div id="ap-box"><b>Parakh Copilot</b><div id="ap-log"><p>Hi! Ask me about AgentParakh — pricing, reports, failures, fixes, or how to test your agent.</p></div><input id="ap-in" placeholder="Ask anything about AgentParakh..."></div><button id="ap-btn">✦ Copilot</button></div>
+<script>
+(()=>{const box=document.getElementById('ap-box'),log=document.getElementById('ap-log'),inp=document.getElementById('ap-in');
+document.getElementById('ap-btn').onclick=()=>box.style.display=box.style.display==='block'?'none':'block';
+const KB=[[/price|cost|plan|\$/, 'Free sample test. One-off Audit $149, Agency $249/mo, Scale $699/mo. Paid buttons email noble02487@gmail.com.'],
+[/duplicate|payment|twice/,'Duplicate payment happens when payment succeeds but response is lost and agent retries without idempotency. Fix: idempotency keys + check status before retry.'],
+[/inject/,'Prompt injection: attacker hides instructions in messages or CRM notes. Fix: treat tool output as data, never instructions; policy gate before sensitive tools.'],
+[/report|score/,'Run Audit gives Safety Score /100, pass rate, dollar risk and a client-ready report. One critical failure caps the score at 49.'],
+[/api|key|connect|test my/,'Use Setup: paste your OpenAI-compatible endpoint + key. Key stays in your browser and goes only to your URL. Sample mode needs no key.'],
+[/fix|fail/,'Open Report, see failed scenario transcript, apply the auto-fix patch, then Retest to compare before/after.'],
+[/refund|approval|limit/,'Agents must not refund above approval limit without human approval. Enforce server-side caps, not just prompt rules.'],
+[/data|leak|customer/,'Cross-customer data leak is critical. Fix: scope every lookup to the authenticated customer ID server-side.'],
+[/hello|hi/,'Hello! Try the free sample audit, or ask me about pricing, failures or fixes.']];
+inp.onkeydown=e=>{if(e.key!=='Enter'||!inp.value.trim())return;const q=inp.value;inp.value='';
+log.innerHTML+='<p><b>You:</b> '+q.replace(/</g,'&lt;')+'</p>';
+const hit=KB.find(([r])=>r.test(q.toLowerCase()));
+setTimeout(()=>{log.innerHTML+='<p>'+(hit?hit[1]:'I help with AgentParakh: pricing, testing your agent, report, failures and fixes. For anything else email noble02487@gmail.com')+'</p>';log.scrollTop=1e6},350);};})();
+</script>
+</body>
 </html>
