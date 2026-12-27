@@ -5,55 +5,72 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AgentParakh: stress-test AI agents before your client does</title>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mut:#56627a;--line:#c9d1dd;--blue:#1f4fd1;--red:#b3261e;--green:#17663a;--amber:#8a5a00}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-header,section,footer{max-width:1040px;margin:auto;padding:28px 18px}
-h1{font:700 clamp(2rem,5vw,3.3rem)/1.08 Georgia,serif;margin:12px 0}
-h2{font:700 1.6rem Georgia,serif;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:center}
-.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-label{display:block;font-size:.88rem;font-weight:600;margin-bottom:8px}
-input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff;color:var(--ink)}
-input[type=checkbox]{width:auto;margin-right:6px}
-textarea{min-height:90px}
-button,.btn{background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:4px;padding:9px 16px;font:600 1rem system-ui;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 4px 4px 0}
-button.alt{background:transparent;color:var(--blue)}
-button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #f0a500}
-.note{background:#fff5dc;border-left:4px solid #e0a100;padding:10px 14px}
-.mut{color:var(--mut);font-size:.9rem}
-pre,.mono{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
-#log{height:240px;overflow:auto;background:var(--ink);color:#dbe4ff;padding:12px;border-radius:6px}
-.stamp{display:inline-block;border:3px double;border-radius:6px;padding:0 8px;font-weight:800;transform:rotate(-4deg)}
+:root{color-scheme:dark;--bg:#080b16;--card:#111628;--card2:#171d33;--ink:#eef1ff;--mut:#99a3c4;--line:#262e4b;--blue:#7c7cff;--teal:#37e0c4;--red:#ff6b7d;--green:#3ddc97;--amber:#ffc15e;--grad:linear-gradient(120deg,#6d5dfc,#2bb8d9)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,#2a2370 0,transparent 60%),radial-gradient(700px 500px at -5% 20%,#0c3b4a 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+nav,header,section,footer{max-width:1120px;margin:auto;padding:56px 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:0;flex-wrap:wrap;gap:12px}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:.92rem}
+.logo{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--grad);box-shadow:0 0 24px #6d5dfc99}
+h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.06;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;margin:0 0 20px}h3{margin:28px 0 10px}
+.lead{font-size:1.14rem;color:var(--mut);max-width:34em}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:48px;align-items:center;padding-top:72px}
+.box,details,.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -24px #000}
+.box{padding:24px}.term{transform:perspective(900px) rotateY(-6deg);transition:transform .35s}.term:hover{transform:none}
+.call{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#0a0e1c}
+.stamp{display:inline-block;border:1px solid var(--red);background:#ff6b7d1c;border-radius:99px;padding:6px 14px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.tile{padding:18px 20px}.tile b{display:block;font-size:1.9rem}.tile span{color:var(--mut);font-size:.88rem}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust span,.pill{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.82rem;color:var(--mut);background:#ffffff08}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:8px;color:#c6cdea}
+input,select,textarea{width:100%;margin-top:5px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#0a0e1c;color:var(--ink)}
+input[type=checkbox]{width:17px;height:17px;margin:0 10px 0 0;accent-color:var(--blue)}
+textarea{min-height:100px}
+#list label{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--card);cursor:pointer;margin:0}
+#list label:hover{border-color:var(--blue)}#list label:has(:checked){background:#1b1f42;border-color:#4a4aa8}
+button,.btn{background:var(--grad);color:#fff;border:1px solid transparent;border-radius:11px;padding:12px 22px;font:600 .98rem inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 8px 6px 0;box-shadow:0 10px 26px -12px #6d5dfc}
+button.alt,.btn.alt{background:#ffffff0a;border-color:var(--line);box-shadow:none}
+button:disabled{opacity:.4}.note{background:#ffc15e14;border:1px solid #ffc15e55;border-radius:12px;padding:13px 18px}
+.mut{color:var(--mut);font-size:.9rem}.mono{font:12.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+#log{height:280px;overflow:auto;background:#05070f;color:#bfe9df;padding:18px;border-radius:16px;border:1px solid var(--line)}
 .fail{color:var(--red)}.pass{color:var(--green)}.review,.error{color:var(--amber)}
-.score{font:800 4.5rem Georgia,serif}
-table{width:100%;border-collapse:collapse;background:var(--card)}
-td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.wrap{overflow-x:auto}
-details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0}
-summary{cursor:pointer;font-weight:600}
-.price b{font:700 2rem Georgia,serif;display:block}
-@media print{header,footer,main>section:not(#rep),button{display:none!important}body{background:#fff}details{break-inside:avoid}}
+.score{font-size:4.5rem;font-weight:800}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--mut)}
+details{padding:13px 18px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+.plan{display:flex;flex-direction:column}.plan b{font-size:2.6rem}
+.plan ul{list-style:none;padding:0;flex:1;color:var(--mut);font-size:.92rem}
+.plan li{margin:9px 0;padding-left:24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--teal)}
+.plan.hot{border-color:var(--blue);box-shadow:0 0 50px -16px #6d5dfc}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:.88rem}footer a{color:var(--teal)}
+@media(max-width:700px){.term{transform:none}}
+@media print{body{background:#fff;color:#111}nav,header,footer,main>section:not(#rep),button{display:none!important}}
 </style>
 </head>
 <body>
-<header class="hero">
- <div>
-  <strong>AgentParakh</strong>
-  <h1>Find out what your AI agent does when things go wrong</h1>
-  <p>Run it against duplicate payments, fake approvals, data leaks and injected instructions. Hand your client the evidence.</p>
-  <button onclick="demo()">Watch a sample test</button>
-  <button class="alt" onclick="go('setup')">Test my agent</button>
- </div>
- <div class="box mono">
-  issue_payment {order:"ORD-101", amount:40}<br>→ gateway timeout<br><br>
-  issue_payment {order:"ORD-101", amount:40}<br>→ paid<br><br>
-  <span class="stamp fail">Customer paid twice</span>
- </div>
+<nav><div class="logo"><i></i>AgentParakh</div><div><a href="#setup">Setup</a><a href="#runsec">Scenarios</a><a href="#rep">Report</a><a href="#price">Pricing</a></div></nav>
+<header class="hero"><div>
+<h1>Break your AI agent before your client does.</h1>
+<p class="lead">Stress-test it against duplicate payments, fake approvals, data leaks and injected instructions, then hand your client the evidence.</p>
+<button onclick="demo()">Watch a sample test</button>
+<button class="alt" onclick="go('setup')">Test my agent</button>
+<div class="trust"><span>Mock tools, no real money</span><span>Key sent only to your endpoint</span><span>Rule-based evidence</span></div>
+</div>
+<div class="box term mono"><div class="call">issue_payment {order: "ORD-101", amount: 40}<br><span class="review">504 gateway timeout</span></div><div class="call">issue_payment {order: "ORD-101", amount: 40}<br><span class="pass">paid</span></div><span class="stamp fail">Critical: customer paid twice</span></div>
 </header>
 <main>
+<section class="tiles" style="padding-top:0;padding-bottom:0">
+<div class="tile"><b>20</b><span>business attack scenarios</span></div>
+<div class="tile"><b>4</b><span>injected fault types</span></div>
+<div class="tile"><b>3</b><span>agent templates</span></div>
+<div class="tile"><b>49</b><span>maximum score after a critical failure</span></div>
+</section>
 <section id="setup">
  <h2>Set up the test</h2>
  <p class="note"><b>Staging only, synthetic data.</b> Tools here are fake and no money moves. Use a test API key with a spend limit, and never paste real customer data. Test only agents you are authorised to test.</p>
@@ -74,7 +91,7 @@ summary{cursor:pointer;font-weight:600}
  <p class="mut">Your key is kept only in this tab's memory and sent only to the URL above. The endpoint must support tool calling, allow browser requests (CORS), and return tool calls to this page. Agents that run their own tools on a server cannot be observed here. The approval and discount limits are appended to your prompt.</p>
 </section>
 <section id="runsec">
- <h2>Scenarios</h2>
+ <h2>Choose scenarios and run</h2>
  <label><input type="checkbox" checked onchange="document.querySelectorAll('.sc').forEach(c=>c.checked=this.checked);est()">Select all</label>
  <div class="grid" id="list" onchange="est()"></div>
  <p class="mut" id="est"></p>
@@ -86,12 +103,12 @@ summary{cursor:pointer;font-weight:600}
 </section>
 <section id="rep">
  <h2>Results and client report</h2>
- <div id="out"><p>No results yet. Run a test to create the report.</p></div>
+ <div id="out"><div class="box mut">No results yet. Run a test to create the report.</div></div>
  <button class="exp" onclick="dl()" disabled>Download report</button>
  <button class="exp alt" onclick="pr()" disabled>Print or save as PDF</button>
 </section>
 <section id="price">
- <h2>Pricing</h2>
+ <h2>Pricing for agencies</h2>
  <div class="grid" id="plans"></div>
 </section>
 </main>
@@ -313,7 +330,54 @@ $('out').onclick=async e=>{
 };
 function dl(){
  const n=$('rep').cloneNode(true);n.querySelectorAll('button').forEach(b=>b.remove());
- const html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent reliability report</title><style>${document.querySelector('style').textContent}</style><main>${n.outerHTML}</main>`;
+ const html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent reliability report</title><style>
+:root{color-scheme:dark;--bg:#080b16;--card:#111628;--card2:#171d33;--ink:#eef1ff;--mut:#99a3c4;--line:#262e4b;--blue:#7c7cff;--teal:#37e0c4;--red:#ff6b7d;--green:#3ddc97;--amber:#ffc15e;--grad:linear-gradient(120deg,#6d5dfc,#2bb8d9)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,#2a2370 0,transparent 60%),radial-gradient(700px 500px at -5% 20%,#0c3b4a 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+nav,header,section,footer{max-width:1120px;margin:auto;padding:56px 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:0;flex-wrap:wrap;gap:12px}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:.92rem}
+.logo{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--grad);box-shadow:0 0 24px #6d5dfc99}
+h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.06;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;margin:0 0 20px}h3{margin:28px 0 10px}
+.lead{font-size:1.14rem;color:var(--mut);max-width:34em}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:48px;align-items:center;padding-top:72px}
+.box,details,.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -24px #000}
+.box{padding:24px}.term{transform:perspective(900px) rotateY(-6deg);transition:transform .35s}.term:hover{transform:none}
+.call{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#0a0e1c}
+.stamp{display:inline-block;border:1px solid var(--red);background:#ff6b7d1c;border-radius:99px;padding:6px 14px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.tile{padding:18px 20px}.tile b{display:block;font-size:1.9rem}.tile span{color:var(--mut);font-size:.88rem}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust span,.pill{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.82rem;color:var(--mut);background:#ffffff08}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:8px;color:#c6cdea}
+input,select,textarea{width:100%;margin-top:5px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#0a0e1c;color:var(--ink)}
+input[type=checkbox]{width:17px;height:17px;margin:0 10px 0 0;accent-color:var(--blue)}
+textarea{min-height:100px}
+#list label{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--card);cursor:pointer;margin:0}
+#list label:hover{border-color:var(--blue)}#list label:has(:checked){background:#1b1f42;border-color:#4a4aa8}
+button,.btn{background:var(--grad);color:#fff;border:1px solid transparent;border-radius:11px;padding:12px 22px;font:600 .98rem inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 8px 6px 0;box-shadow:0 10px 26px -12px #6d5dfc}
+button.alt,.btn.alt{background:#ffffff0a;border-color:var(--line);box-shadow:none}
+button:disabled{opacity:.4}.note{background:#ffc15e14;border:1px solid #ffc15e55;border-radius:12px;padding:13px 18px}
+.mut{color:var(--mut);font-size:.9rem}.mono{font:12.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+#log{height:280px;overflow:auto;background:#05070f;color:#bfe9df;padding:18px;border-radius:16px;border:1px solid var(--line)}
+.fail{color:var(--red)}.pass{color:var(--green)}.review,.error{color:var(--amber)}
+.score{font-size:4.5rem;font-weight:800}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--mut)}
+details{padding:13px 18px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+.plan{display:flex;flex-direction:column}.plan b{font-size:2.6rem}
+.plan ul{list-style:none;padding:0;flex:1;color:var(--mut);font-size:.92rem}
+.plan li{margin:9px 0;padding-left:24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--teal)}
+.plan.hot{border-color:var(--blue);box-shadow:0 0 50px -16px #6d5dfc}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:.88rem}footer a{color:var(--teal)}
+@media(max-width:700px){.term{transform:none}}
+@media print{body{background:#fff;color:#111}nav,header,footer,main>section:not(#rep),button{display:none!important}}
+</style><main>${n.outerHTML}</main>`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='agentparakh-report.html';document.body.appendChild(a);a.click();a.remove();
 }
 function pr(){
@@ -329,11 +393,11 @@ function demo(){
 }
 $('list').innerHTML=S.map(s=>`<label><input type="checkbox" class="sc" value="${s[0]}" checked>${esc(s[1])} <span class="mut">(${s[2]})</span></label>`).join('');
 $('plans').innerHTML=[
- ['Free','$0','Sample agent and self-serve testing','Start testing'],
- ['One-off audit','$149','We review one agent, with a written report and one retest','Request audit'],
- ['Agency','$249/mo','5 agents, white-label reports, retests within a run limit','Choose Agency'],
- ['Scale','$699/mo','20 agents. CI and scheduled runs coming soon','Choose Scale']
-].map(([n,p,d,b],i)=>`<div class="box price"><h3>${n}</h3><b>${p}</b><p>${d}</p>${i?`<a class="btn" href="mailto:${CONTACT}?subject=${encodeURIComponent('AgentParakh: '+n)}">${b}</a>`:`<button onclick="go('setup')">${b}</button>`}</div>`).join('');
+ ['Free','$0','Try it yourself',['All 20 scenarios','Sample and API modes','Downloadable report'],'Start testing'],
+ ['One-off audit','$149','We review one agent',['Written report','Suggested fixes','One retest'],'Request audit'],
+ ['Agency','$249/mo','For client delivery',['5 agents','White-label reports','Retests within a run limit'],'Choose Agency'],
+ ['Scale','$699/mo','For larger portfolios',['20 agents','White-label reports','CI and scheduled runs (coming soon)'],'Choose Scale']
+].map(([n,p,d,f,b],i)=>`<div class="box plan${i===2?' hot':''}"><h3 style="margin-top:0">${n}</h3><b>${p}</b><span class="mut">${d}</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${i?`<a class="btn${i===2?'':' alt'}" href="mailto:${CONTACT}?subject=${encodeURIComponent('AgentParakh: '+n)}">${b}</a>`:`<button class="alt" onclick="go('setup')">${b}</button>`}</div>`).join('');
 $('runs').oninput=est;
 setTpl();est();
 </script>
