@@ -2951,8 +2951,7 @@ run(()=>{let html;try{html=localStorage.getItem(KEY)}catch(e){}
  d.append(x);($('main')||document.body).append(d);});
 let timer;
 const tick=()=>{run(progress);run(conflicts);run(save)};
-new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(tick,200)}).observe(document.body,{childList:true,subtree:true,characterData:true});
-tick();
+tick();setInterval(tick,3000);
 })();
 </script>
 </body>
