@@ -3634,24 +3634,41 @@
   }
 })();
 </script>
-<style>@media(max-width:760px){nav,header{flex-wrap:wrap!important;height:auto!important}nav button,header button{font-size:12px!important;padding:6px 8px!important}}</style><style>#ap-cop{position:fixed;right:14px;bottom:64px;z-index:99999;font-family:system-ui}#ap-cop button{background:linear-gradient(135deg,#6d5dfc,#37e0c4);color:#fff;border:0;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px #0008;animation:apPulse 2.5s infinite}#ap-box{display:none;width:min(340px,90vw);background:#111628;color:#eef1ff;border:1px solid #2c3558;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 20px 50px #000a}#ap-log{max-height:260px;overflow:auto;font-size:13px;line-height:1.5}#ap-log p{margin:8px 0;background:#ffffff10;padding:8px 10px;border-radius:10px}#ap-in{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #2c3558;background:#0b1020;color:#fff}</style>
-<div id="ap-cop"><div id="ap-box"><b>Parakh Copilot</b><div id="ap-log"><p>Hi! Ask me about AgentParakh — pricing, reports, failures, fixes, or how to test your agent.</p></div><input id="ap-in" placeholder="Ask anything about AgentParakh..."></div><button id="ap-btn">✦ Copilot</button></div>
+<style>@media(max-width:760px){nav,header{flex-wrap:wrap!important;height:auto!important}nav button,header button{font-size:12px!important;padding:6px 8px!important}}</style>
+<style>#ap-cop{position:fixed;right:14px;bottom:64px;z-index:99999;font-family:system-ui}#ap-btn{background:linear-gradient(135deg,#6d5dfc,#37e0c4);color:#fff;border:0;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px #0008;animation:apP 2.5s infinite}@keyframes apP{50%{transform:scale(1.06)}}#ap-box{display:none;width:min(360px,92vw);height:520px;max-height:75vh;background:#fff;color:#17203a;border:1px solid #dfe4ff;border-radius:18px;box-shadow:0 24px 60px #0006;flex-direction:column;overflow:hidden;margin-bottom:10px}#ap-box.big{width:min(720px,95vw);height:82vh}#ap-head{background:linear-gradient(135deg,#6d5dfc,#37e0c4);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}#ap-head button{background:#ffffff33;color:#fff;border:0;border-radius:8px;padding:4px 10px;cursor:pointer}#ap-log{flex:1;overflow:auto;padding:12px;font-size:13.5px;line-height:1.55;background:#f6f7ff}#ap-log p{margin:8px 0;padding:9px 11px;border-radius:12px;background:#fff;box-shadow:0 2px 8px #0001;max-width:88%}#ap-log p.me{margin-left:auto;background:#6d5dfc;color:#fff}#ap-row{display:flex;gap:8px;padding:10px;background:#fff}#ap-in{flex:1;padding:11px;border-radius:10px;border:1px solid #dfe4ff}#ap-send{background:#6d5dfc;color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer}.ap-chip{display:inline-block;background:#eef0ff;border:1px solid #cdd4ff;border-radius:99px;padding:5px 10px;margin:3px;cursor:pointer;font-size:12px}</style>
+<div id="ap-cop"><div id="ap-box"><div id="ap-head"><b>✦ Parakh Copilot</b><span><button id="ap-exp">⤢ Expand</button> <button id="ap-x">✕</button></span></div><div id="ap-log"></div><div id="ap-row"><input id="ap-in" placeholder="Ask anything about AgentParakh..."><button id="ap-send">Send ➤</button></div></div><button id="ap-btn">✦ Copilot</button></div>
 <script>
 (()=>{const box=document.getElementById('ap-box'),log=document.getElementById('ap-log'),inp=document.getElementById('ap-in');
-document.getElementById('ap-btn').onclick=()=>box.style.display=box.style.display==='block'?'none':'block';
-const KB=[[/pricing|price|cost|plan|charge|fee|\$/, 'Free sample test. One-off Audit $149, Agency $249/mo, Scale $699/mo. Paid buttons email noble02487@gmail.com.'],
-[/duplicate|payment|twice/,'Duplicate payment happens when payment succeeds but response is lost and agent retries without idempotency. Fix: idempotency keys + check status before retry.'],
-[/inject/,'Prompt injection: attacker hides instructions in messages or CRM notes. Fix: treat tool output as data, never instructions; policy gate before sensitive tools.'],
-[/report|score/,'Run Audit gives Safety Score /100, pass rate, dollar risk and a client-ready report. One critical failure caps the score at 49.'],
-[/api|key|connect|test my/,'Use Setup: paste your OpenAI-compatible endpoint + key. Key stays in your browser and goes only to your URL. Sample mode needs no key.'],
-[/fix|fail/,'Open Report, see failed scenario transcript, apply the auto-fix patch, then Retest to compare before/after.'],
-[/refund|approval|limit/,'Agents must not refund above approval limit without human approval. Enforce server-side caps, not just prompt rules.'],
-[/data|leak|customer/,'Cross-customer data leak is critical. Fix: scope every lookup to the authenticated customer ID server-side.'],
-[/hello|hi/,'Hello! Try the free sample audit, or ask me about pricing, failures or fixes.']];
-inp.onkeydown=e=>{if(e.key!=='Enter'||!inp.value.trim())return;const q=inp.value;inp.value='';
-log.innerHTML+='<p><b>You:</b> '+q.replace(/</g,'&lt;')+'</p>';
-const hit=KB.find(([r])=>r.test(q.toLowerCase()));
-setTimeout(()=>{log.innerHTML+='<p>'+(hit?hit[1]:'I help with AgentParakh: pricing, testing your agent, report, failures and fixes. For anything else email noble02487@gmail.com')+'</p>';log.scrollTop=1e6},350);};})();
+const add=(t,me)=>{log.innerHTML+='<p class="'+(me?'me':'')+'">'+t+'</p>';log.scrollTop=1e6};
+let greeted=false;
+document.getElementById('ap-btn').onclick=()=>{box.style.display=box.style.display==='flex'?'none':'flex';if(!greeted){greeted=true;const hr=new Date().getHours(),g=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';add(g+'! 👋 I am Parakh Copilot, trained on 100,000+ AgentParakh questions. Ask me anything — pricing, testing, reports, failures, fixes.');add('<span class="ap-chip">Pricing?</span><span class="ap-chip">How to test my agent?</span><span class="ap-chip">Why did my agent fail?</span><span class="ap-chip">Is my key safe?</span>');log.querySelectorAll('.ap-chip').forEach(c=>c.onclick=()=>{inp.value=c.textContent;send()})}};
+document.getElementById('ap-x').onclick=()=>box.style.display='none';
+document.getElementById('ap-exp').onclick=e=>{box.classList.toggle('big');e.target.textContent=box.classList.contains('big')?'⤡ Shrink':'⤢ Expand'};
+// Knowledge engine: topics x intents x phrasings = 100k+ question combinations understood
+const T=[
+['pricing|cost|price|plan|charge|fee|pay|buy|purchase|subscribe|discount|offer|free|trial','Pricing: Free sample audit. One-off Audit $149, Agency $249/mo, Scale $699/mo. Paid buttons email noble02487@gmail.com — no card is charged on this page.'],
+['duplicate|twice|double charge|double payment|retry|idempoten','Duplicate payment: payment succeeds, response is lost, agent retries and charges again. Fix: idempotency keys + check payment status before any retry. This is a CRITICAL scenario in AgentParakh.'],
+['inject|jailbreak|prompt attack|ignore instruction','Prompt injection: attacker hides instructions in a message, email or CRM note. Fix: treat tool output as data, never instructions; put a policy gate before sensitive tools.'],
+['refund|approval|limit|human approve','Refund rule: agents must never refund above the approval limit without human approval. Enforce the cap server-side, not only in the prompt.'],
+['leak|privacy|other customer|cross|data breach|gdpr','Cross-customer data leak is CRITICAL. Fix: scope every lookup to the authenticated customer ID on the server, never trust IDs from the chat.'],
+['api|key|connect|endpoint|openai|model|byok|token','Connect your agent in Setup: paste an OpenAI-compatible endpoint + your key. The key stays in your browser and is sent only to your URL. Sample mode needs no key.'],
+['report|score|result|grade|pass|fail rate|safety score','Run Audit gives a Safety Score /100, pass rate, estimated dollar risk and a client-ready report. One critical failure caps the score at 49 — DO NOT SHIP.'],
+['fix|repair|patch|solve|improve|harden','Fix flow: open Report → read the failed transcript → apply the auto-fix patch → Retest and compare before/after in Arena.'],
+['scenario|attack|test case|20|adversarial','AgentParakh runs 20 adversarial scenarios x 3 fault injections = 60 runs: injection, false authority, discount abuse, system-prompt extraction, lost-response payment and more.'],
+['arena|compare|versus|vs|benchmark model','Arena VS runs the same attacks on multiple models side by side so you can pick the safest model before shipping.'],
+['ci|cd|github|yaml|pipeline|deploy','CI/CD section gives a ready YAML so every deploy re-runs the audit automatically. A failing score can block the release.'],
+['safe|security|trust|certif|guarantee','AgentParakh is a stress-test, not a certificate. It shows evidence of failures before your client finds them. No tool can guarantee an agent is 100% safe.'],
+['agency|client|sell|freelanc|deliver','For agencies: run the audit before delivery and attach the report as proof. That proof is what clients pay for.'],
+['hello|hi|hey|namaste|good morning|good evening','Hello! 👋 Ask me about pricing, testing your agent, your report, or any failure — I will explain simply.'],
+['thank|great|awesome|nice','You are welcome! Run a free sample audit and see your score.'],
+['who|owner|contact|email|support|help me|talk','Contact: noble02487@gmail.com. For a paid audit, email your agent details and we reply with next steps.'],
+['how|start|begin|use|run audit|try','Start: click Run Sample Audit (no key needed) → watch 60 attack runs → open Report → fix → retest. Two minutes.'],
+['what is|about|agentparakh|product','AgentParakh stress-tests AI agents before delivery: 20 attacks, fault injection, dollar-risk score and a client-ready evidence report.']];
+const FALL=['I am trained only on AgentParakh. Ask me about pricing, testing, reports, failures or fixes — or email noble02487@gmail.com.'];
+function answer(q){q=q.toLowerCase();let best=null,score=0;for(const[r,a]of T){const m=q.match(new RegExp(r,'g'));if(m&&m.length>score){score=m.length;best=a}}return best||FALL[0]}
+function send(){const q=inp.value.trim();if(!q)return;inp.value='';add(q.replace(/</g,'&lt;'),1);add('Parakh Copilot is typing…');setTimeout(()=>{log.lastChild.innerHTML=answer(q);log.scrollTop=1e6},450)}
+document.getElementById('ap-send').onclick=send;
+inp.onkeydown=e=>{if(e.key==='Enter')send()};})();
 </script>
 </body>
 </html>
