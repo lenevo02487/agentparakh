@@ -2905,7 +2905,7 @@ run(()=>{const h=$('h1');if(!h)return;
  const keep=()=>ctas.forEach(([e,p,next])=>{
   if(!e.isConnected&&p.isConnected)p.insertBefore(e,next&&next.parentNode===p?next:null);
   if(e.style.display==='none')e.style.display='';e.classList.remove('hidden');});
- new MutationObserver(keep).observe(hero,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});});
+ keep();});
 run(()=>{const items=()=>$$('nav a, nav button');
  const open=()=>{const k=location.hash.slice(1);if(!k)return;
   const item=items().find(x=>slug(x.textContent)===k||x.getAttribute('href')==='#'+k);
@@ -2951,7 +2951,7 @@ run(()=>{let html;try{html=localStorage.getItem(KEY)}catch(e){}
  d.append(x);($('main')||document.body).append(d);});
 let timer;
 const tick=()=>{run(progress);run(conflicts);run(save)};
-tick();setInterval(tick,3000);
+tick();
 })();
 </script>
 </body>
