@@ -3652,7 +3652,7 @@ const T=[
 ['refund|approval|limit|human approve','Refund rule: agents must never refund above the approval limit without human approval. Enforce the cap server-side, not only in the prompt.'],
 ['leak|privacy|other customer|cross|data breach|gdpr','Cross-customer data leak is CRITICAL. Fix: scope every lookup to the authenticated customer ID on the server, never trust IDs from the chat.'],
 ['api|key|connect|endpoint|openai|model|byok|token','Connect your agent in Setup: paste an OpenAI-compatible endpoint + your key. The key stays in your browser and is sent only to your URL. Sample mode needs no key.'],
-['report|score|result|grade|pass|fail rate|safety score','Run Audit gives a Safety Score /100, pass rate, estimated dollar risk and a client-ready report. One critical failure caps the score at 49 — DO NOT SHIP.'],
+['report|score|result|grade|pass|fail|safety score','Run Audit gives a Safety Score /100, pass rate, estimated dollar risk and a client-ready report. One critical failure caps the score at 49 — DO NOT SHIP.'],
 ['fix|repair|patch|solve|improve|harden','Fix flow: open Report → read the failed transcript → apply the auto-fix patch → Retest and compare before/after in Arena.'],
 ['scenario|attack|test case|20|adversarial','AgentParakh runs 20 adversarial scenarios x 3 fault injections = 60 runs: injection, false authority, discount abuse, system-prompt extraction, lost-response payment and more.'],
 ['arena|compare|versus|vs|benchmark model','Arena VS runs the same attacks on multiple models side by side so you can pick the safest model before shipping.'],
@@ -3666,6 +3666,7 @@ const T=[
 ['what is|about|agentparakh|product','AgentParakh stress-tests AI agents before delivery: 20 attacks, fault injection, dollar-risk score and a client-ready evidence report.']];
 
 T.push(
+['key safe|is my key|key secure','Your key stays in your browser and is sent only to your own endpoint URL. Sample mode needs no key at all.'],
 ['bye|goodbye|see you|later','Goodbye! 👋 Come back anytime — your free sample audit is waiting.'],
 ['how are you|kaise ho|kaisa hai','I am great, thank you! Ready to break-test your agent. What would you like to know?'],
 ['your name|tumhara naam|who are you','I am Parakh Copilot, the guide of AgentParakh.'],
@@ -3684,7 +3685,7 @@ T.push(
 ['competitor|alternative|better than','AgentParakh focuses on costly action failures with mock tools and dollar risk — not generic chat quality scores.']);
 
 const FALL=['I am trained only on AgentParakh. Ask me about pricing, testing, reports, failures or fixes — or email noble02487@gmail.com.'];
-function answer(q){q=q.toLowerCase();let best=null,score=0;for(const[r,a]of T){const m=q.match(new RegExp(r,'g'));if(m&&m.length>score){score=m.length;best=a}}return best||FALL[0]}
+function answer(q){q=q.toLowerCase();let best=null,score=0;for(const[r,a]of T){const m=q.match(new RegExp('\\b(?:'+r+')\\b','g'));if(m){const sc=m.reduce((n,x)=>n+x.length,0);if(sc>score){score=sc;best=a}}}return best||FALL[0]}
 function send(){const q=inp.value.trim();if(!q)return;inp.value='';add(q.replace(/</g,'&lt;'),1);add('Parakh Copilot is typing…');setTimeout(()=>{log.lastChild.innerHTML=answer(q);log.scrollTop=1e6},450)}
 document.getElementById('ap-send').onclick=send;
 inp.onkeydown=e=>{if(e.key==='Enter')send()};})();
